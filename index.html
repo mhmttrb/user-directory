@@ -13,10 +13,46 @@
 
     <section class="users-containers">
 
- 
-       <div id="fetchMesaj"> <!--Burası sayfa açılmazsa geliyor-->
+        <div class="filterPart">
 
-       </div>
+            <div>
+            <label for="filtername"> Name</label>
+            <input type="text" id="filtername">
+            </div>
+
+            <div>
+            <label for="gender">Gender</label>
+            <select name="gender" id="gender">
+                <option value="all">All</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            </div>
+            <div>
+            <label for="">Age</label>
+            <input type="number" id="min-age" placeholder="min yaş">
+            <input type="number" id="max-age" placeholder="max-yaş">
+             </div>
+             <div>
+            <label for="filterCountry">Country</label>
+
+            <select id="filterCountry">
+                <option value="">Tüm Ülkeler</option>
+            </select>
+            </div>   
+
+            <button id="reset-button">Reset</button>
+
+
+
+        </div>
+
+
+        <div id="fetchMesaj"> <!--Burası sayfa açılmazsa geliyor-->
+
+        </div>
+
+        <p id="sonuc-sayisi"></p> 
 
         <div class="users-grid">
             <div class="users-card">
@@ -28,6 +64,8 @@
                 <img class="users-picture"> -->
             </div>
         </div>
+
+
 
 
     </section>

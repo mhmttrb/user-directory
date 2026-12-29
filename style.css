@@ -1,8 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #eae6e1;
+}
 
-
-
-.users-grid{background-color:red}
+/* 1-Mobil */
+.users-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
 
 .users-card {
-  background-color:chartreuse
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 30px;
+  border: 2px solid;
+  border-color: black;
+  padding: 10px;
+  border-radius: 15px;
+  background-color: #fafaf9;
+}
+
+.users-card p {
+  display: flex;
+  text-align: left;
+  justify-content: left;
+  width: 80%;
+  padding-bottom: 5px;
+  flex-wrap: wrap;
+  background-color: #fafaf9;
+}
+.users-card div p {
+  padding: 0px;
+}
+
+.users-card img {
+  border-radius: 50%;
+  object-fit: cover;
+
+  margin-bottom: 20px;
+}
+
+.users-card p:first-of-type {
+  font-size: 16px;
+  font-weight: 700;
+  color: black;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f3f4f6;
+  width: 100%;
+}
+
+.filterPart {
+  /* position: fixed; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100%;
+  background-color: #eae6e1cc;
+  border-radius: 0px 20px;
+}
+
+.filterPart input,
+.filterPart select {
+  padding: 8px 11px;
+  border-radius: 10px;
+  width: 50%;
+  margin: 10px;
+  border-color:#E09C5B;
+
+}
+
+.filterPart label{
+
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+
+}
+
+.filterPart div{
+
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  border: 2px solid red;
+  
+}
+
+#min-age{
+  width: 25%;
+  margin-left: 25px;
+ 
+}
+
+#max-age{
+  
+  width: 25%;
+  
+  
+}
+
+#reset-button{
+
+  padding: 8px 11px;
+  width: 40%;
+  border-radius:10px;
+  margin-bottom: 15px;
+}
+
+
+
+/* #filterCountry {
+  padding: 6px 11px;
+  border-radius: 10px;
+  width: 50%;
+} */
+
+
+
+/* 2-Tablet */
+@media (min-width: 768px) {
+  .users-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* 3-Masaüstü  */
+@media (min-width: 1024px) {
+  .users-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
 }
