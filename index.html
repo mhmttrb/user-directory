@@ -11,13 +11,17 @@
 
 <body>
 
-    <section class="users-containers">
+     <div id="fetchMesaj"></div> <!--Burası sayfa açılmazsa geliyor-->
+    <section class="users-containers" hidden>
+
+        <button id="toggle-filters" class="hamburger">Show Filters</button>
+
 
         <div class="filterPart">
 
             <div>
             <label for="filtername"> Name</label>
-            <input type="text" id="filtername">
+            <input type="text" id="filtername" placeholder="Search...">
             </div>
 
             <div>
@@ -30,14 +34,14 @@
             </div>
             <div>
             <label for="">Age</label>
-            <input type="number" id="min-age" placeholder="min yaş">
-            <input type="number" id="max-age" placeholder="max-yaş">
+            <input type="number" id="min-age" placeholder="Min. Age">
+            <input type="number" id="max-age" placeholder="Max Age" >
              </div>
              <div>
             <label for="filterCountry">Country</label>
 
             <select id="filterCountry">
-                <option value="">Tüm Ülkeler</option>
+                <option value="">All Countries</option>
             </select>
             </div>   
 
@@ -48,7 +52,7 @@
         </div>
 
 
-        <div id="fetchMesaj"> <!--Burası sayfa açılmazsa geliyor-->
+       
 
         </div>
 
