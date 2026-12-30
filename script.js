@@ -15,6 +15,9 @@ const maxAge = document.querySelector("#max-age");
 const filterCountry = document.querySelector("#filterCountry");
 const resetButton = document.querySelector("#reset-button");
 const sonucSayisi = document.querySelector("#sonuc-sayisi");
+const toggleBtn= document.querySelector("#toggle-filters");
+const filterPart = document.querySelector(".filterPart");
+const userContainers = document.querySelector(".users-containers");
 
 
 async function getUsers() {
@@ -31,13 +34,12 @@ async function getUsers() {
     fetchYukleniyor(false);
     console.log("API tamamlandı");
     console.log(format.results);
-     displayUsers(format.results);
-     veriler=format.results;
-     console.log("veriler arrayine basıyor mu "+ veriler);
-      selectCountry();
+    displayUsers(format.results);
+    veriler=format.results;
+    console.log("veriler arrayine basıyor mu "+ veriler);
+    selectCountry();
+    userContainers.hidden=false;
     
-    return format.results;
-
     
   } catch (error) {
 
@@ -58,8 +60,8 @@ function fetchError(){
 
  const yuklebuton = document.createElement("button");
  const calismadi = document.createElement("p");
-  yuklebuton.textContent="Sayfayı Yenile";
-  calismadi.textContent="Sayfa Yüklenirken Hata Oluştu Tekrar Deneyizin."
+  yuklebuton.textContent="Try Again";
+  calismadi.textContent="An error occurred while loading the page. Please try again."
 
   fetchMesaj.appendChild(calismadi);
   fetchMesaj.appendChild(yuklebuton);
@@ -75,7 +77,7 @@ function fetchYukleniyor(durum){
 
   fetchMesaj.innerHTML="";
   const yukleniyormesaj= document.createElement("p");
-  yukleniyormesaj.textContent="Yükleniyor gadasını aldığım"
+  yukleniyormesaj.textContent="Loading..."
   fetchMesaj.appendChild(yukleniyormesaj);
   }
   else{
@@ -89,18 +91,17 @@ function fetchYukleniyor(durum){
 function displayUsers(users){
 
   usersGrid.innerHTML = "";
+  
 
   if(users.length === 0){
     const kullanicibulunmadi=document.createElement("h1");
-    kullanicibulunmadi.textContent ="Kullanıcı Bulunamadı.";
+    kullanicibulunmadi.textContent ="User Not Found.";
     usersGrid.appendChild(kullanicibulunmadi);
-    return true;
+    sonucSayisi.textContent = "Results : 0";
+    return;
   }
-
   sonucSayisi.innerHTML = "";
-  // const sonuc = document.createElement("p");
-  sonucSayisi.textContent = "Eşleşenler :" + users.length;
-  // sonucSayisi.appendChild(sonuc);
+  sonucSayisi.textContent = "Results :" + users.length;
   
 
   users.forEach(function(user) {
@@ -113,7 +114,7 @@ function displayUsers(users){
   const image=document.createElement("img");
   const veribasma = document.createElement("div");
   
-  name.textContent =  user.name.first +" " +user.name.last;
+  name.textContent =  user.name.first + " " +user.name.last;
   email.textContent = "E-mail  : "+ user.email;
   age.textContent = "Age   : "+ user.dob.age;
   gender.textContent = "Gender : "+ user.gender;
@@ -137,11 +138,11 @@ function displayUsers(users){
 
 filtername.addEventListener("input",applyFilter);
 
-function filteredName(){
+function filteredName(liste){
 
 
 const aranan = filtername.value.toLowerCase();
-const filtrelenmis = veriler.filter(function(user){
+const filtrelenmis = liste.filter(function(user){
 
   const fullName= user.name.first + " " + user.name.last ;
   const asilFiltre= fullName.toLowerCase().includes(aranan);
@@ -149,7 +150,8 @@ const filtrelenmis = veriler.filter(function(user){
     return asilFiltre ;
 })
 
-displayUsers(filtrelenmis);
+// displayUsers(filtrelenmis);
+return filtrelenmis;
 
 }
 
@@ -157,9 +159,9 @@ displayUsers(filtrelenmis);
 gender.addEventListener("change",applyFilter);
 
 
-function filteredGender(){
+function filteredGender(liste){
 
-const genderFilter = veriler.filter(function(user){
+const genderFilter = liste.filter(function(user){
 
   if(gender.value === "all"){
 
@@ -181,7 +183,8 @@ const genderFilter = veriler.filter(function(user){
  
 
 })
- displayUsers(genderFilter);
+//  displayUsers(genderFilter);
+return genderFilter;
 
 }
 
@@ -189,9 +192,9 @@ const genderFilter = veriler.filter(function(user){
 
 minAge.addEventListener("input",applyFilter);
 
-function minimumAge(){
+function minimumAge(liste){
 
-const ageMini = veriler.filter(function(a){
+const ageMini = liste.filter(function(a){
 
   if(minAge.value === ""){
     return true;
@@ -202,7 +205,8 @@ return a.dob.age >= minAge.value
 
 })
 
-displayUsers(ageMini);
+// displayUsers(ageMini);
+return ageMini;
 
 
 }
@@ -211,9 +215,9 @@ displayUsers(ageMini);
 maxAge.addEventListener("input",applyFilter);
 
 
-function maximumAge(){
+function maximumAge(liste){
 
-const ageMaxi = veriler.filter(function(b){
+const ageMaxi = liste.filter(function(b){
 
   if(maxAge.value  ===""){
   return true;
@@ -225,7 +229,8 @@ return b.dob.age <= maxAge.value
 
 
 
-  displayUsers(ageMaxi);
+  // displayUsers(ageMaxi);
+  return ageMaxi;
 
 
 }
@@ -269,9 +274,9 @@ function selectCountry() {
 
 }  
 
-function filteredCountry(){
+function filteredCountry(liste){
 
-  const kategorifiltre= veriler.filter(function(veri){
+  const kategorifiltre= liste.filter(function(veri){
 
     if(veri.location.country ===filterCountry.value){
 
@@ -285,49 +290,68 @@ function filteredCountry(){
 
   })
 
-displayUsers(kategorifiltre);
+// displayUsers(kategorifiltre);
+return kategorifiltre;
 }
 
 
-function applyFilter(){
+// function applyFilter(){
   
-  const arananIsim=filtername.value.toLowerCase();
 
-const allfilter = veriler.filter(function(user){
+// const arananIsim=filtername.value.toLowerCase();
+  
+// const allfilter = veriler.filter(function(user){
 
-const fullName = (user.name.first + "" + user.name.last).toLowerCase();
+// const fullName = (user.name.first + "" + user.name.last).toLowerCase();
 
-if(arananIsim !== "" && !fullName.includes(arananIsim)){
+// if(arananIsim !== "" && !fullName.includes(arananIsim)){
 
-  return false;
-}
+//   return false;
+// }
 
-if(gender.value !=="all" && user.gender !==gender.value){
+// if(gender.value !=="all" && user.gender !==gender.value){
 
-  return false;
-}
+//   return false;
+// }
 
-if(minAge.value !== "" && user.dob.age < Number(minAge.value)){
+// if(minAge.value !== "" && user.dob.age < Number(minAge.value)){
 
-  return false;
-}
+//   return false;
+// }
 
-if(maxAge.value !=="" && user.dob.age > Number(maxAge.value)){
+// if(maxAge.value !=="" && user.dob.age > Number(maxAge.value)){
 
-  return false;
-}
+//   return false;
+// }
 
-if(filterCountry.value !== "" && user.location.country !==filterCountry.value){
+// if(filterCountry.value !== "" && user.location.country !==filterCountry.value){
 
-  return false;
-}
-return true;
+//   return false;
+// }
+// return true;
 
 
-})
+// })
 
-displayUsers(allfilter);
 
+
+// displayUsers(allfilter);
+
+//   };
+
+
+
+
+  function applyFilter() {
+  let sonuc = veriler;
+
+  sonuc = filteredName(sonuc);
+  sonuc = filteredGender(sonuc);
+  sonuc = minimumAge(sonuc);
+  sonuc = maximumAge(sonuc);
+  sonuc = filteredCountry(sonuc);
+
+  displayUsers(sonuc);
 }
 
 
@@ -343,4 +367,11 @@ maxAge.value = "";
 filterCountry.value = "";
 
 displayUsers(veriler);
+// applyFilter();
 }
+
+toggleBtn.addEventListener("click",function(){
+
+filterPart.classList.toggle("aktif");
+
+})
