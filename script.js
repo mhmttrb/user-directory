@@ -351,7 +351,14 @@ return kategorifiltre;
   sonuc = maximumAge(sonuc);
   sonuc = filteredCountry(sonuc);
 
-  displayUsers(sonuc);
+  const digerleri = veriler.filter(function(user){
+
+    return !sonuc.includes(user);
+  })
+  const tumliste = sonuc.concat(digerleri);
+
+  displayUsers(tumliste);
+    sonucSayisi.textContent = "Results: " + sonuc.length;
 }
 
 
